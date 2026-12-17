@@ -24,6 +24,7 @@
       <a href="/#lines">Guides</a>
       <a href="/is-this-rude/" aria-current="page">Is this rude?</a>
       <a href="/phrases/">Phrases</a>
+      <a href="/quiz/">Quiz</a>
       <a href="/about/">About</a>
     </nav>
     <button type="button" class="hbtn search-btn" data-open-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="t">Search</span><span class="kbd" aria-hidden="true">/</span></button>
@@ -42,6 +43,10 @@
         <label class="sr" for="q">Search situations</label>
         <input id="q" type="search" placeholder="Try: tipping, train, chopsticks, onsen" autocomplete="off">
       </div>
+      <div class="checker-tools">
+        <button type="button" class="btn btn-ink btn-sm" id="random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg>Random situation</button>
+        <a class="btn btn-line btn-sm" href="/quiz/">Take the 10-question test</a>
+      </div>
     </div>
   </section>
 
@@ -56,7 +61,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <a class="brand" href="/" style="margin: 0"><span class="badge" aria-hidden="true">H?!</span>Huh?! Japan</a>
-    <nav aria-label="Footer"><a href="/#lines">Guides</a><a href="/is-this-rude/">Is this rude?</a><a href="/phrases/">Phrases</a><a href="/about/">About</a><a href="https://www.instagram.com/huhjapan/">Instagram</a></nav>
+    <nav aria-label="Footer"><a href="/#lines">Guides</a><a href="/is-this-rude/">Is this rude?</a><a href="/phrases/">Phrases</a><a href="/quiz/">Quiz</a><a href="/about/">About</a><a href="https://www.instagram.com/huhjapan/">Instagram</a></nav>
     <p>© 2026 Huh?! Japan</p>
   </div>
 </footer>
@@ -111,6 +116,12 @@
       if (el) { el.scrollIntoView({ block: "center" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1800); }
     } else { sync(); render(); }
   }
+  document.getElementById("random").addEventListener("click", () => {
+    const cur = decodeURIComponent(location.hash.slice(1));
+    let pick; do { pick = ITEMS[Math.floor(Math.random() * ITEMS.length)]; } while (ITEMS.length > 1 && pick.id === cur);
+    if (location.hash === "#" + pick.id) fromHash(); else location.hash = pick.id;
+    const btn = document.querySelector("#" + CSS.escape(pick.id) + " > button"); if (btn) btn.focus({ preventScroll: true });
+  });
   window.addEventListener("hashchange", fromHash);
   fromHash();
 })();

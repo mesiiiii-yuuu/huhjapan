@@ -24,6 +24,7 @@
       <a href="/#lines">Guides</a>
       <a href="/is-this-rude/">Is this rude?</a>
       <a href="/phrases/">Phrases</a>
+      <a href="/quiz/">Quiz</a>
       <a href="/about/">About</a>
     </nav>
     <button type="button" class="hbtn search-btn" data-open-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="t">Search</span><span class="kbd" aria-hidden="true">/</span></button>
@@ -53,7 +54,7 @@
           <li><a href="/is-this-rude/#wash-first"><span class="badge" aria-hidden="true">04</span><span class="t">Wash before the onsen<small>Onsen</small></span><span class="s">Later</span></a></li>
           <li><a href="/is-this-rude/#tipping"><span class="badge" aria-hidden="true">05</span><span class="t">Don't leave a tip<small>Money</small></span><span class="s">Later</span></a></li>
         </ol>
-        <div class="board-foot"><span>Tap any line for the answer</span><a href="/is-this-rude/">All 24 →</a></div>
+        <div class="board-foot"><span>Tap any line for the answer</span><a href="/is-this-rude/">All 36 →</a></div>
       </div>
     </div>
   </section>
@@ -74,6 +75,23 @@
           <button type="button" class="qchip" data-open-search data-q="onsen">Onsen</button>
           <button type="button" class="qchip" data-open-search data-q="chopsticks">Chopsticks</button>
           <button type="button" class="qchip" data-open-search data-q="trash">Trash</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-bottom: 0" aria-labelledby="today-h">
+    <div class="wrap">
+      <h2 id="today-h" class="sr">Today's Huh?!</h2>
+      <div class="today" data-today>
+        <div class="today-date"><small>Today's Huh?!</small><b data-today-date>Today</b></div>
+        <div class="today-main">
+          <p class="today-q" data-today-q>Loading today's question…</p>
+          <p class="today-a" data-today-a hidden></p>
+        </div>
+        <div class="today-act">
+          <button type="button" class="btn btn-red btn-sm" data-today-reveal>Reveal the answer</button>
+          <a class="btn btn-line btn-sm" data-today-link href="/is-this-rude/" hidden>Read more</a>
         </div>
       </div>
     </div>
@@ -105,6 +123,7 @@
             </ul>
             <div class="quiz-foot">
               <span class="score">Test yourself before you land</span>
+              <a class="btn btn-line btn-sm" href="/quiz/" style="margin-top:12px">Full 10-question test →</a>
               <button type="button" class="btn btn-ink btn-sm" data-next hidden>Next question</button>
             </div>
           </div>
@@ -166,8 +185,16 @@
           <div><h3><a href="/izakaya/">Izakaya 101: 5 rules no one tells you</a></h3><p>Otōshi, "sumimasen", nomihōdai and how to pay, without the awkward moments.</p></div>
           <div class="meta"><span class="status go">6 min read</span><button type="button" class="save-btn" data-save="izakaya" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg><span class="l">Save</span></button></div>
         </li>
-        <li class="soon"><span class="badge" aria-hidden="true">G2</span><div><h3>Train manners in Japan</h3><p>Phone calls, priority seats, rush hour and which side of the escalator to stand on.</p></div><div class="meta"><span class="status soon">Coming soon</span></div></li>
-        <li class="soon"><span class="badge" aria-hidden="true">G3</span><div><h3>Konbini survival guide</h3><p>How to pay, what to buy, and why staff ask if you want it heated.</p></div><div class="meta"><span class="status soon">Coming soon</span></div></li>
+        <li class="open">
+          <span class="badge" aria-hidden="true">G2</span>
+          <div><h3><a href="/trains/">Train manners in Japan: the quiet rules</a></h3><p>Phone calls, priority seats, rush hour, backpacks and which side of the escalator to stand on.</p></div>
+          <div class="meta"><span class="status go">7 min read</span><button type="button" class="save-btn" data-save="trains" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg><span class="l">Save</span></button></div>
+        </li>
+        <li class="open">
+          <span class="badge" aria-hidden="true">G3</span>
+          <div><h3><a href="/konbini/">Konbini survival guide</a></h3><p>How to pay, why staff ask about heating your food, and the onigiri wrapper trick.</p></div>
+          <div class="meta"><span class="status go">6 min read</span><button type="button" class="save-btn" data-save="konbini" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg><span class="l">Save</span></button></div>
+        </li>
         <li class="soon"><span class="badge" aria-hidden="true">G4</span><div><h3>Onsen for first-timers</h3><p>Washing, towels, tattoos and the rules everyone follows without a word.</p></div><div class="meta"><span class="status soon">Coming soon</span></div></li>
         <li class="soon"><span class="badge" aria-hidden="true">G5</span><div><h3>Where are the trash cans?!</h3><p>Why bins are rare in Japan, and what locals do with their trash.</p></div><div class="meta"><span class="status soon">Coming soon</span></div></li>
       </ol>
@@ -192,7 +219,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <a class="brand" href="/" style="margin: 0"><span class="badge" aria-hidden="true">H?!</span>Huh?! Japan</a>
-    <nav aria-label="Footer"><a href="/#lines">Guides</a><a href="/is-this-rude/">Is this rude?</a><a href="/phrases/">Phrases</a><a href="/about/">About</a><a href="https://www.instagram.com/huhjapan/">Instagram</a></nav>
+    <nav aria-label="Footer"><a href="/#lines">Guides</a><a href="/is-this-rude/">Is this rude?</a><a href="/phrases/">Phrases</a><a href="/quiz/">Quiz</a><a href="/about/">About</a><a href="https://www.instagram.com/huhjapan/">Instagram</a></nav>
     <p>© 2026 Huh?! Japan</p>
   </div>
 </footer>

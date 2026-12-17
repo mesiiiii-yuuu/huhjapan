@@ -226,4 +226,68 @@
     next.addEventListener("click", () => { n++; load(); opts[0].focus(); });
     load();
   }
+
+  /* Split-flap text: letters flip in one by one, like a station board */
+  function flapText(el, text) {
+    if (reduce) { el.textContent = text; return; }
+    el.textContent = "";
+    el.setAttribute("aria-label", text);
+    Array.from(text).forEach((ch, k) => {
+      const s = document.createElement("span");
+      s.className = "flap-ch"; s.setAttribute("aria-hidden", "true");
+      s.style.animationDelay = (k * 22) + "ms";
+      s.textContent = ch === " " ? "\u00a0" : ch;
+      el.appendChild(s);
+    });
+  }
+  HUH.flapText = flapText;
+  if (board && !reduce) {
+    const titles = $$(".t", board).map(t => ({ node: t.firstChild, text: t.firstChild.textContent }));
+    const holders = titles.map(t => { const s = document.createElement("span"); t.node.replaceWith(s); s.textContent = t.text; return s; });
+    const obs = new MutationObserver(() => {
+      $$("li", board).forEach((li, k) => { if (li.classList.contains("now") && !li.dataset.flapped) { flapText(holders[k], titles[k].text); li.dataset.flapped = "1"; } if (!li.classList.contains("now")) delete li.dataset.flapped; });
+    });
+    obs.observe(board, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  }
+
+  /* Today's Huh?! (changes every day, Japan time) */
+  const today = $("[data-today]");
+  if (today && window.HUH) {
+    const now = new Date();
+    const ymd = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" }).format(now);
+    const dayNum = Math.floor(Date.parse(ymd + "T00:00:00Z") / 86400000);
+    const item = HUH.rude[(dayNum * 7) % HUH.rude.length];
+    const LABEL = { ok: "OK", avoid: "Avoid", depends: "It depends" };
+    $("[data-today-date]", today).textContent = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Tokyo", month: "short", day: "numeric" }).format(now);
+    $("[data-today-q]", today).textContent = "Is it rude: " + item.q.charAt(0).toLowerCase() + item.q.slice(1) + "?";
+    const ans = $("[data-today-a]", today), btn = $("[data-today-reveal]", today), link = $("[data-today-link]", today);
+    link.href = "/is-this-rude/#" + item.id;
+    btn.addEventListener("click", () => {
+      ans.innerHTML = ""; const v = document.createElement("span"); v.className = "verdict v-" + item.v; v.textContent = LABEL[item.v];
+      ans.append(v, document.createTextNode(" " + item.a)); ans.hidden = false; btn.hidden = true; link.hidden = false;
+    });
+  }
+
+  /* Pronounce Japanese with the device's own voice */
+  const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  function jaVoice() { return canSpeak ? speechSynthesis.getVoices().find(v => /^ja/i.test(v.lang)) : null; }
+  if (canSpeak) { speechSynthesis.getVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", () => {}); }
+  function speak(text, btn) {
+    const label = btn && (btn.querySelector(".l") || btn);
+    const original = label ? label.textContent : "";
+    const setLabel = t => { if (label) label.textContent = t; };
+    if (!canSpeak) { setLabel("No voice here"); setTimeout(() => setLabel(original), 2200); return; }
+    const voices = speechSynthesis.getVoices(), v = jaVoice();
+    if (voices.length && !v) { setLabel("No Japanese voice"); setTimeout(() => setLabel(original), 2200); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/\|/g, ""));
+    u.lang = "ja-JP"; u.rate = 0.85; if (v) u.voice = v;
+    if (btn) { btn.classList.add("playing"); u.onend = u.onerror = () => btn.classList.remove("playing"); }
+    speechSynthesis.speak(u);
+  }
+  HUH.speak = speak;
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-speak]");
+    if (b) speak(b.dataset.speak, b);
+  });
 })();

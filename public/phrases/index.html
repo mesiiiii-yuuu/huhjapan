@@ -24,6 +24,7 @@
       <a href="/#lines">Guides</a>
       <a href="/is-this-rude/">Is this rude?</a>
       <a href="/phrases/" aria-current="page">Phrases</a>
+      <a href="/quiz/">Quiz</a>
       <a href="/about/">About</a>
     </nav>
     <button type="button" class="hbtn search-btn" data-open-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="t">Search</span><span class="kbd" aria-hidden="true">/</span></button>
@@ -36,7 +37,7 @@
     <div class="wrap">
       <span class="pill"><i>T2</i>Show to staff</span>
       <h1>Can't pronounce it? Show it.</h1>
-      <p class="lede">26 phrases for the moments that matter. Tap <strong>Show to staff</strong>, turn your phone around, and let the big Japanese text do the talking.</p>
+      <p class="lede">26 phrases for the moments that matter. Tap <strong>Show to staff</strong> to turn your phone into a sign, <strong>Hear</strong> to listen, and the star to pin your favorites.</p>
       <nav class="filters" aria-label="Jump to a category" id="jump"></nav>
     </div>
   </section>
@@ -60,7 +61,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <a class="brand" href="/" style="margin: 0"><span class="badge" aria-hidden="true">H?!</span>Huh?! Japan</a>
-    <nav aria-label="Footer"><a href="/#lines">Guides</a><a href="/is-this-rude/">Is this rude?</a><a href="/phrases/">Phrases</a><a href="/about/">About</a><a href="https://www.instagram.com/huhjapan/">Instagram</a></nav>
+    <nav aria-label="Footer"><a href="/#lines">Guides</a><a href="/is-this-rude/">Is this rude?</a><a href="/phrases/">Phrases</a><a href="/quiz/">Quiz</a><a href="/about/">About</a><a href="https://www.instagram.com/huhjapan/">Instagram</a></nav>
     <p>© 2026 Huh?! Japan</p>
   </div>
 </footer>
@@ -70,6 +71,34 @@
 (function () {
   const root = document.getElementById("phrase-root"), jump = document.getElementById("jump");
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const KEY = "huh-phrases";
+  const getMine = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } };
+  const setMine = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* storage off */ } };
+  const ICON_SPEAK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>';
+  const ICON_STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>';
+
+  function card(p, inMine) {
+    const card = document.createElement("article"); card.className = "sign"; if (!inMine) card.id = p.id;
+    const top = document.createElement("div"); top.className = "sign-top";
+    const jp = document.createElement("span"); jp.className = "jp"; jp.lang = "ja"; HUH.jpNodes(jp, p.jp);
+    const ro = document.createElement("span"); ro.className = "ro"; ro.textContent = p.r;
+    top.append(jp, ro);
+    const body = document.createElement("div"); body.className = "sign-body";
+    const en = document.createElement("span"); en.className = "en"; en.textContent = p.en; body.appendChild(en);
+    if (p.note && !inMine) { const no = document.createElement("p"); no.className = "note"; no.textContent = p.note; body.appendChild(no); }
+    const act = document.createElement("div"); act.className = "act";
+    const show = document.createElement("button"); show.type = "button"; show.className = "btn btn-red btn-sm"; show.dataset.show = p.id; show.textContent = "Show to staff"; show.setAttribute("aria-label", "Show to staff: " + p.en);
+    const hear = document.createElement("button"); hear.type = "button"; hear.className = "icon-act"; hear.dataset.speak = p.jp; hear.innerHTML = ICON_SPEAK + '<span class="l">Hear</span>'; hear.setAttribute("aria-label", "Hear it: " + p.en);
+    const star = document.createElement("button"); star.type = "button"; star.className = "icon-act"; star.dataset.star = p.id; star.innerHTML = ICON_STAR; star.setAttribute("aria-label", "Pin to My phrases: " + p.en);
+    act.append(show, hear, star); body.appendChild(act);
+    card.append(top, body);
+    return card;
+  }
+
+  const mine = document.createElement("section"); mine.className = "mine"; mine.setAttribute("aria-labelledby", "mine-h");
+  mine.innerHTML = '<h2 id="mine-h"><span class="badge" aria-hidden="true">★</span><span>My phrases</span></h2><p id="mine-empty">Tap the star on any phrase to pin it here. Your pinned phrases stay on this device, ready for your trip.</p><div class="phrase-grid" id="mine-grid"></div>';
+  root.appendChild(mine);
+
   const cats = Array.from(new Set(HUH.phrases.map(p => p.c)));
   cats.forEach((c, n) => {
     const a = document.createElement("a"); a.className = "chip"; a.href = "#" + slug(c); a.textContent = c; jump.appendChild(a);
@@ -77,22 +106,25 @@
     const b = document.createElement("span"); b.className = "badge"; b.setAttribute("aria-hidden", "true"); b.textContent = "P" + (n + 1);
     const t = document.createElement("span"); t.textContent = c; h.append(b, t);
     const grid = document.createElement("div"); grid.className = "phrase-grid";
-    HUH.phrases.filter(p => p.c === c).forEach(p => {
-      const card = document.createElement("article"); card.className = "sign"; card.id = p.id;
-      const top = document.createElement("div"); top.className = "sign-top";
-      const jp = document.createElement("span"); jp.className = "jp"; jp.lang = "ja"; HUH.jpNodes(jp, p.jp);
-      const ro = document.createElement("span"); ro.className = "ro"; ro.textContent = p.r;
-      top.append(jp, ro);
-      const body = document.createElement("div"); body.className = "sign-body";
-      const en = document.createElement("span"); en.className = "en"; en.textContent = p.en; body.appendChild(en);
-      if (p.note) { const no = document.createElement("p"); no.className = "note"; no.textContent = p.note; body.appendChild(no); }
-      const act = document.createElement("div"); act.className = "act";
-      const btn = document.createElement("button"); btn.type = "button"; btn.className = "btn btn-red btn-sm"; btn.dataset.show = p.id; btn.textContent = "Show to staff"; btn.setAttribute("aria-label", "Show to staff: " + p.en);
-      act.appendChild(btn); body.appendChild(act);
-      card.append(top, body); grid.appendChild(card);
-    });
+    HUH.phrases.filter(p => p.c === c).forEach(p => grid.appendChild(card(p, false)));
     root.append(h, grid);
   });
+  const myChip = document.createElement("a"); myChip.className = "chip"; myChip.href = "#mine-h"; myChip.textContent = "★ My phrases"; jump.prepend(myChip);
+
+  function renderMine() {
+    const ids = getMine(), grid = document.getElementById("mine-grid");
+    grid.innerHTML = "";
+    ids.map(id => HUH.phrases.find(p => p.id === id)).filter(Boolean).forEach(p => grid.appendChild(card(p, true)));
+    document.getElementById("mine-empty").hidden = ids.length > 0;
+    document.querySelectorAll("[data-star]").forEach(s => s.setAttribute("aria-pressed", String(ids.includes(s.dataset.star))));
+  }
+  document.addEventListener("click", e => {
+    const s = e.target.closest("[data-star]"); if (!s) return;
+    let ids = getMine(); const id = s.dataset.star;
+    ids = ids.includes(id) ? ids.filter(x => x !== id) : ids.concat(id);
+    setMine(ids); renderMine();
+  });
+  renderMine();
   if (location.hash) { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView(); }
 })();
 </script>

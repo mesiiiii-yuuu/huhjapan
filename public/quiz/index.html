@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are You Ready for Japan? 10-Question Etiquette Test | Huh?! Japan</title>
+<meta name="description" content="Test your Japanese manners before your trip. 10 real situations, from trains to temples. Get your rank, from Lost Tourist to Honorary Local, and share it.">
+<meta name="theme-color" content="#111214">
+<meta property="og:title" content="Are You Ready for Japan? Take the 10-question test">
+<meta property="og:description" content="10 real situations. Get your rank, from Lost Tourist to Honorary Local.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Huh?! Japan, home"><span class="badge" aria-hidden="true">H?!</span>Huh?! Japan</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#lines">Guides</a>
+      <a href="/is-this-rude/">Is this rude?</a>
+      <a href="/phrases/">Phrases</a>
+      <a href="/quiz/" aria-current="page">Quiz</a>
+      <a href="/about/">About</a>
+    </nav>
+    <button type="button" class="hbtn search-btn" data-open-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="t">Search</span><span class="kbd" aria-hidden="true">/</span></button>
+    <button type="button" class="hbtn menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <span class="pill"><i>T3</i>10-stop test</span>
+      <h1>Are you ready for Japan?</h1>
+      <p class="lede">Ten real situations, from trains to temples. Answer OK, Avoid or Depends, and find out your rank before you land.</p>
+    </div>
+  </section>
+
+  <section class="wrap test-wrap">
+    <ol class="stops" id="stops" aria-label="Progress"></ol>
+
+    <div class="panel" id="test">
+      <div class="panel-head"><span id="test-no">Stop 1 of 10</span><span class="jp" lang="ja">マナーテスト</span></div>
+      <div class="panel-body">
+        <p class="quiz-q" id="test-q" aria-live="polite"></p>
+        <div class="quiz-opts" role="group" aria-label="Your answer">
+          <button type="button" data-v="ok">OK</button>
+          <button type="button" data-v="avoid">Avoid</button>
+          <button type="button" data-v="depends">Depends</button>
+        </div>
+        <p class="quiz-result" id="test-res" aria-live="polite"></p>
+        <div class="quiz-foot">
+          <span class="score" id="test-score">0 right so far</span>
+          <button type="button" class="btn btn-ink btn-sm" id="test-next" hidden>Next stop →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticket" id="result" hidden tabindex="-1">
+      <div class="ticket-top">
+        <span>Huh?! Japan · Rank certificate</span>
+        <span class="jp" lang="ja">合格証</span>
+      </div>
+      <div class="ticket-body">
+        <p class="label">Your score</p>
+        <p class="ticket-score"><span id="r-score">0</span><small>/10</small></p>
+        <p class="ticket-rank" id="r-rank"></p>
+        <p class="ticket-msg" id="r-msg"></p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-red" id="r-share">Share my rank</button>
+          <button type="button" class="btn btn-line" id="r-again">Try 10 new questions</button>
+        </div>
+        <p class="share-note" id="r-note" aria-live="polite"></p>
+      </div>
+      <div class="ticket-stub">
+        <p class="label">Brush up on</p>
+        <ul id="r-missed"></ul>
+        <a href="/is-this-rude/">See all 36 answers →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="/" style="margin: 0"><span class="badge" aria-hidden="true">H?!</span>Huh?! Japan</a>
+    <nav aria-label="Footer"><a href="/#lines">Guides</a><a href="/is-this-rude/">Is this rude?</a><a href="/phrases/">Phrases</a><a href="/quiz/">Quiz</a><a href="/about/">About</a><a href="https://www.instagram.com/huhjapan/">Instagram</a></nav>
+    <p>© 2026 Huh?! Japan</p>
+  </div>
+</footer>
+<script src="/assets/data.js"></script>
+<script src="/assets/app.js"></script>
+<script>
+(function () {
+  const N = 10, LABEL = { ok: "OK", avoid: "Avoid", depends: "It depends" };
+  const RANKS = [
+    { min: 10, name: "Honorary Local", jp: "名誉ローカル", msg: "Perfect score. You could teach this. Japan is going to love you." },
+    { min: 8, name: "Almost Local", jp: "ほぼローカル", msg: "You know the rules most visitors don't. Just a couple of things to brush up on." },
+    { min: 5, name: "Confident Traveler", jp: "旅の達人見習い", msg: "Solid. You'll be fine, and you'll only say \"huh?!\" a few times." },
+    { min: 0, name: "Lost Tourist", jp: "迷子の旅人", msg: "Lots of \"huh?!\" moments ahead. Good news: you found the right site." }
+  ];
+  const $ = id => document.getElementById(id);
+  const stops = $("stops"), test = $("test"), result = $("result");
+  const qEl = $("test-q"), res = $("test-res"), sc = $("test-score"), next = $("test-next"), no = $("test-no");
+  const opts = Array.from(test.querySelectorAll(".quiz-opts button"));
+  let set = [], i = 0, right = 0, missed = [];
+
+  function pick() {
+    const pool = HUH.rude.slice();
+    for (let k = pool.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [pool[k], pool[j]] = [pool[j], pool[k]]; }
+    return pool.slice(0, N);
+  }
+  function drawStops() {
+    stops.innerHTML = "";
+    for (let k = 0; k < N; k++) {
+      const li = document.createElement("li");
+      li.className = k < i ? "done" : k === i ? "now" : "";
+      li.textContent = String(k + 1);
+      if (k === i) li.setAttribute("aria-current", "step");
+      stops.appendChild(li);
+    }
+  }
+  function load() {
+    const q = set[i];
+    no.textContent = "Stop " + (i + 1) + " of " + N;
+    qEl.textContent = "Is it rude: " + q.q.charAt(0).toLowerCase() + q.q.slice(1) + "?";
+    res.textContent = "";
+    opts.forEach(o => { o.disabled = false; o.classList.remove("right", "wrong"); });
+    next.hidden = true;
+    drawStops();
+  }
+  function start() {
+    set = pick(); i = 0; right = 0; missed = [];
+    sc.textContent = "0 right so far";
+    test.hidden = false; result.hidden = true;
+    load();
+  }
+  opts.forEach(o => o.addEventListener("click", () => {
+    const q = set[i], ok = o.dataset.v === q.v;
+    if (ok) right++; else missed.push(q);
+    opts.forEach(x => { x.disabled = true; if (x.dataset.v === q.v) x.classList.add("right"); });
+    if (!ok) o.classList.add("wrong");
+    res.innerHTML = ""; const b = document.createElement("b"); b.textContent = (ok ? "Nice. " : "Not quite. ") + LABEL[q.v] + ". ";
+    res.append(b, document.createTextNode(q.a));
+    sc.textContent = right + " right so far";
+    next.textContent = i === N - 1 ? "See my rank →" : "Next stop →";
+    next.hidden = false; next.focus();
+  }));
+  next.addEventListener("click", () => {
+    i++;
+    if (i < N) { load(); opts[0].focus(); return; }
+    finish();
+  });
+  function finish() {
+    i = N; drawStops();
+    const rank = RANKS.find(r => right >= r.min);
+    $("r-score").textContent = right;
+    $("r-rank").innerHTML = ""; const n = document.createElement("span"); n.textContent = rank.name; const j = document.createElement("span"); j.className = "jp"; j.lang = "ja"; j.textContent = rank.jp; $("r-rank").append(n, j);
+    $("r-msg").textContent = rank.msg;
+    const ul = $("r-missed"); ul.innerHTML = "";
+    if (!missed.length) { const li = document.createElement("li"); li.textContent = "Nothing. You got every stop right."; ul.appendChild(li); }
+    missed.forEach(q => { const li = document.createElement("li"); const a = document.createElement("a"); a.href = "/is-this-rude/#" + q.id; a.textContent = q.q; li.appendChild(a); ul.appendChild(li); });
+    $("r-note").textContent = "";
+    test.hidden = true; result.hidden = false; result.focus();
+    result.dataset.rank = rank.name;
+  }
+  $("r-again").addEventListener("click", () => { start(); opts[0].focus(); });
+  $("r-share").addEventListener("click", async () => {
+    const text = "I scored " + right + "/10 on the Japan etiquette test and got \"" + result.dataset.rank + "\". Are you ready for Japan?";
+    const url = location.origin + "/quiz/";
+    try {
+      if (navigator.share) { await navigator.share({ title: "Huh?! Japan", text, url }); return; }
+      await navigator.clipboard.writeText(text + " " + url);
+      $("r-note").textContent = "Copied. Paste it anywhere to share.";
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+      $("r-note").textContent = text + " " + url;
+    }
+  });
+  start();
+})();
+</script>
+</body>
+</html>

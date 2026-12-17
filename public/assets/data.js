@@ -25,7 +25,19 @@ HUH.rude = [
   { id: "nose", c: "Everyday", q: "Blowing your nose in public", v: "depends", a: "Doing it quietly and discreetly is fine. Loud nose-blowing at a restaurant table is frowned upon. Step away or go to the restroom." },
   { id: "pointing", c: "Everyday", q: "Pointing at people", v: "avoid", a: "Pointing your finger at someone can feel rude. Use an open hand to gesture instead. Pointing at a menu item is totally fine." },
   { id: "queue", c: "Everyday", q: "Cutting in line", v: "avoid", a: "People line up for everything in Japan: trains, buses, elevators, popular restaurants. Find the end of the line and wait your turn." },
-  { id: "geiko-photos", c: "Everyday", q: "Taking photos of geiko and maiko in Kyoto", v: "avoid", a: "Don't chase or photograph them without asking. In parts of Gion, photos on private lanes are banned and there are signs about it. Respect their space." }
+  { id: "geiko-photos", c: "Everyday", q: "Taking photos of geiko and maiko in Kyoto", v: "avoid", a: "Don't chase or photograph them without asking. In parts of Gion, photos on private lanes are banned and there are signs about it. Respect their space." },
+  { id: "walking-phone", c: "Trains", q: "Looking at your phone while walking in a station", v: "depends", a: "Lots of people do it, but stations put up signs asking you not to, because it causes collisions in crowds. If you need your map, step to the side first." },
+  { id: "suitcase-rush", c: "Trains", q: "Taking a big suitcase on a rush-hour train", v: "avoid", a: "Commuter trains from about 7:30 to 9:30am are packed, and a big suitcase takes the space of two people. Travel outside rush hour if you can. On the Tokaido, Sanyo and Kyushu shinkansen, very large bags need a seat with a luggage space booked in advance." },
+  { id: "backpack", c: "Trains", q: "Wearing your backpack on a crowded train", v: "avoid", a: "Take it off. Hold it in front of you, or put it on the rack above the seats. Locals do this without thinking about it." },
+  { id: "women-only", c: "Trains", q: "Getting on a women-only car as a man", v: "avoid", a: "Some lines have women-only cars during rush hour, marked with pink signs on the platform and the train. Kids, and people with disabilities and their helpers, can usually ride too. Outside the posted hours, anyone can ride." },
+  { id: "taxi-door", c: "Everyday", q: "Opening the taxi door yourself", v: "avoid", a: "Most taxi doors in Japan open and close automatically. Wait for the driver to open it, and don't slam it shut when you get out." },
+  { id: "temple-quiet", c: "Temples", q: "Talking loudly at a temple or shrine", v: "avoid", a: "These are places of worship, not just sightseeing spots. Keep your voice down, especially inside the halls." },
+  { id: "purify", c: "Temples", q: "Skipping the hand-washing at a shrine", v: "depends", a: "Nobody will stop you, but rinsing your hands (and mouth, if you like) at the water basin by the entrance is a nice gesture. Use the ladle, and never drink straight from it." },
+  { id: "temple-photos", c: "Temples", q: "Taking photos inside a temple hall", v: "depends", a: "Outside is almost always fine. Inside halls, photos are often banned, especially of Buddha statues. Look for a no-camera sign, or ask." },
+  { id: "doggy-bag", c: "Food", q: "Asking to take leftovers home", v: "depends", a: "Many restaurants say no because of food safety rules, especially for raw fish. Some places are fine with it. Ask politely, and don't push if they say no." },
+  { id: "pda", c: "Everyday", q: "Kissing your partner in public", v: "depends", a: "Holding hands is totally normal. Kissing and big displays of affection in public get looks, so keep it low-key." },
+  { id: "bowing", c: "Everyday", q: "Bowing as a foreigner", v: "ok", a: "Go for it. A small nod or bow when you say thank you or hello is appreciated. Nobody expects a perfect bow from visitors." },
+  { id: "save-seat", c: "Food", q: "Leaving your bag on a seat to save it", v: "ok", a: "It's common at cafes and food courts. People often leave a bag or umbrella to hold a seat while they order, and other people will respect it." }
 ];
 
 HUH.phrases = [
@@ -58,7 +70,9 @@ HUH.phrases = [
 ];
 
 HUH.guides = [
-  { id: "izakaya", url: "/izakaya/", title: "Izakaya 101: 5 rules no one tells you", tag: "Food & drink", desc: "Otōshi, 'sumimasen', nomihōdai and how to pay, without the awkward moments.", mins: 6, keys: "izakaya bar pub drinking beer tip tipping otoshi nomihodai all you can drink bill pay order food" }
+  { id: "izakaya", url: "/izakaya/", title: "Izakaya 101: 5 rules no one tells you", tag: "Food & drink", desc: "Otōshi, 'sumimasen', nomihōdai and how to pay, without the awkward moments.", mins: 6, keys: "izakaya bar pub drinking beer tip tipping otoshi nomihodai all you can drink bill pay order food" },
+  { id: "trains", url: "/trains/", title: "Train manners in Japan: the quiet rules", tag: "Getting around", desc: "Phone calls, priority seats, rush hour, backpacks and which side of the escalator to stand on.", mins: 7, keys: "train trains subway metro station rush hour phone call quiet priority seat escalator backpack suica pasmo ic card last train women only car" },
+  { id: "konbini", url: "/konbini/", title: "Konbini survival guide", tag: "Shopping", desc: "How to pay, why staff ask about heating your food, and the hacks locals use every day.", mins: 6, keys: "konbini convenience store 7-eleven lawson familymart onigiri bento heat microwave pay cash card atm bag coffee trash toilet" }
 ];
 
 HUH.soon = [
