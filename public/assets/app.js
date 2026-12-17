@@ -291,3 +291,16 @@
     if (b) speak(b.dataset.speak, b);
   });
 })();
+
+/* v3.2 spot-the-rule arrows */
+(function () {
+  var list = document.querySelector('[data-spots]');
+  if (!list) return;
+  document.querySelectorAll('[data-spot]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var item = list.querySelector('.spot');
+      var step = item ? item.getBoundingClientRect().width + 12 : 300;
+      list.scrollBy({ left: step * Number(b.getAttribute('data-spot')), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+})();
