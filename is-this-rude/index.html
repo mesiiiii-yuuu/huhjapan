@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is This Rude in Japan? Quick Etiquette Checker | Huh?! Japan</title>
+<meta name="description" content="Is it rude to eat while walking, tip, or talk on the train in Japan? Search a situation and get a quick answer from a local: OK, avoid, or it depends.">
+<meta name="theme-color" content="#111214">
+<meta property="og:title" content="Is This Rude in Japan? Quick Etiquette Checker">
+<meta property="og:description" content="Search a situation and get a quick answer from a local: OK, avoid, or it depends.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Huh?! Japan, home"><span class="badge" aria-hidden="true">H?!</span>Huh?! Japan</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#lines">Guides</a>
+      <a href="/is-this-rude/" aria-current="page">Is this rude?</a>
+      <a href="/phrases/">Phrases</a>
+      <a href="/about/">About</a>
+    </nav>
+    <button type="button" class="hbtn search-btn" data-open-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="t">Search</span><span class="kbd" aria-hidden="true">/</span></button>
+    <button type="button" class="hbtn menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <span class="pill"><i>T1</i>Etiquette checker</span>
+      <h1>Is this rude in Japan?</h1>
+      <p class="lede">Search a situation and get a straight answer from a local: OK, avoid, or it depends. Tap any line to see why.</p>
+      <div class="search-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <label class="sr" for="q">Search situations</label>
+        <input id="q" type="search" placeholder="Try: tipping, train, chopsticks, onsen" autocomplete="off">
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="filters" role="group" aria-label="Filter" id="filters"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="qa-list" id="list"></ul>
+    <div class="empty" id="empty" hidden>No match for that yet. Try a simpler word, like "train" or "food", or <button type="button" class="link-btn" id="reset" style="display:inline-flex;min-height:auto;color:var(--red-text)">clear all filters</button>. Still stuck? Ask on <a href="https://www.instagram.com/huhjapan/">Instagram @huhjapan</a>.</div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="/" style="margin: 0"><span class="badge" aria-hidden="true">H?!</span>Huh?! Japan</a>
+    <nav aria-label="Footer"><a href="/#lines">Guides</a><a href="/is-this-rude/">Is this rude?</a><a href="/phrases/">Phrases</a><a href="/about/">About</a><a href="https://www.instagram.com/huhjapan/">Instagram</a></nav>
+    <p>© 2026 Huh?! Japan</p>
+  </div>
+</footer>
+<script src="/assets/data.js"></script>
+<script src="/assets/app.js"></script>
+<script>
+(function () {
+  const ITEMS = HUH.rude, LABEL = { ok: "OK", avoid: "Avoid", depends: "It depends" }, VS = ["ok", "avoid", "depends"];
+  const CATS = ["All"].concat(Array.from(new Set(ITEMS.map(i => i.c))));
+  let cat = "All", verdict = null;
+  const list = document.getElementById("list"), empty = document.getElementById("empty"), count = document.getElementById("count"), input = document.getElementById("q"), filters = document.getElementById("filters");
+  const chip = (text, extra, onClick) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip" + (extra ? " " + extra : ""); b.textContent = text; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", onClick); filters.appendChild(b); return b; };
+  const catChips = CATS.map(name => chip(name, "", () => { cat = name; sync(); render(); }));
+  const sep = document.createElement("span"); sep.className = "sep"; sep.setAttribute("aria-hidden", "true"); filters.appendChild(sep);
+  const vChips = VS.map(v => chip(LABEL[v], "v " + v, () => { verdict = verdict === v ? null : v; sync(); render(); }));
+  function sync() { catChips.forEach(c => c.setAttribute("aria-pressed", String(c.textContent === cat))); vChips.forEach((c, i) => c.setAttribute("aria-pressed", String(VS[i] === verdict))); }
+  const chev = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>';
+  function render(openId) {
+    const term = input.value.trim().toLowerCase();
+    const shown = ITEMS.filter(i => (cat === "All" || i.c === cat) && (!verdict || i.v === verdict) && (!term || (i.q + " " + i.a + " " + i.c).toLowerCase().includes(term)));
+    list.innerHTML = "";
+    shown.forEach(i => {
+      const li = document.createElement("li"); li.className = "qa"; li.id = i.id;
+      const open = openId === i.id;
+      const btn = document.createElement("button"); btn.type = "button"; btn.setAttribute("aria-expanded", String(open)); btn.setAttribute("aria-controls", "ans-" + i.id);
+      const t = document.createElement("span"); t.className = "qt"; t.textContent = "Is it rude: " + i.q.charAt(0).toLowerCase() + i.q.slice(1) + "?";
+      const r = document.createElement("span"); r.className = "r";
+      const v = document.createElement("span"); v.className = "verdict v-" + i.v; v.textContent = LABEL[i.v];
+      r.appendChild(v); r.insertAdjacentHTML("beforeend", chev); btn.append(t, r);
+      const ans = document.createElement("div"); ans.className = "ans"; ans.id = "ans-" + i.id; ans.hidden = !open;
+      const p = document.createElement("p"); p.textContent = i.a;
+      const share = document.createElement("button"); share.type = "button"; share.className = "link-btn"; share.textContent = "Copy link to this answer";
+      share.addEventListener("click", () => {
+        const url = location.origin + location.pathname + "#" + i.id;
+        const done = () => { share.textContent = "Link copied"; setTimeout(() => { share.textContent = "Copy link to this answer"; }, 1600); };
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => { share.textContent = url; }); else share.textContent = url;
+      });
+      ans.append(p, share);
+      btn.addEventListener("click", () => { const o = btn.getAttribute("aria-expanded") === "true"; btn.setAttribute("aria-expanded", String(!o)); ans.hidden = o; });
+      li.append(btn, ans); list.appendChild(li);
+    });
+    list.hidden = shown.length === 0; empty.hidden = shown.length > 0;
+    count.textContent = shown.length + (shown.length === 1 ? " situation" : " situations");
+  }
+  input.addEventListener("input", () => render());
+  document.getElementById("reset").addEventListener("click", () => { input.value = ""; cat = "All"; verdict = null; sync(); render(); input.focus(); });
+  function fromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (id && ITEMS.some(i => i.id === id)) {
+      input.value = ""; cat = "All"; verdict = null; sync(); render(id);
+      const el = document.getElementById(id);
+      if (el) { el.scrollIntoView({ block: "center" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1800); }
+    } else { sync(); render(); }
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japanese Survival Phrases You Can Show to Staff | Huh?! Japan</title>
+<meta name="description" content="26 Japanese phrases for travelers, from ordering food to emergencies. Tap a phrase to show it in big Japanese text to staff, with romaji and English.">
+<meta name="theme-color" content="#111214">
+<meta property="og:title" content="Japanese Survival Phrases You Can Show to Staff">
+<meta property="og:description" content="Tap a phrase and turn your phone around. Big Japanese text does the talking.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Huh?! Japan, home"><span class="badge" aria-hidden="true">H?!</span>Huh?! Japan</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#lines">Guides</a>
+      <a href="/is-this-rude/">Is this rude?</a>
+      <a href="/phrases/" aria-current="page">Phrases</a>
+      <a href="/about/">About</a>
+    </nav>
+    <button type="button" class="hbtn search-btn" data-open-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="t">Search</span><span class="kbd" aria-hidden="true">/</span></button>
+    <button type="button" class="hbtn menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <span class="pill"><i>T2</i>Show to staff</span>
+      <h1>Can't pronounce it? Show it.</h1>
+      <p class="lede">26 phrases for the moments that matter. Tap <strong>Show to staff</strong>, turn your phone around, and let the big Japanese text do the talking.</p>
+      <nav class="filters" aria-label="Jump to a category" id="jump"></nav>
+    </div>
+  </section>
+
+  <section class="wrap" id="phrase-root"></section>
+
+  <section class="wrap" style="padding: 56px 24px 96px">
+    <div class="panel red">
+      <div class="panel-head"><span>Emergency numbers in Japan</span><span class="jp" lang="ja" style="color:#fff">緊急</span></div>
+      <div class="panel-body" style="display:grid;gap:16px">
+        <p style="margin:0;color:var(--text-2)">Calls are free from any phone. Say where you are first, if you can.</p>
+        <div class="sos" style="max-width:520px">
+          <a href="tel:110"><b>110</b><span>Police</span></a>
+          <a href="tel:119"><b>119</b><span>Fire &amp; ambulance</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="/" style="margin: 0"><span class="badge" aria-hidden="true">H?!</span>Huh?! Japan</a>
+    <nav aria-label="Footer"><a href="/#lines">Guides</a><a href="/is-this-rude/">Is this rude?</a><a href="/phrases/">Phrases</a><a href="/about/">About</a><a href="https://www.instagram.com/huhjapan/">Instagram</a></nav>
+    <p>© 2026 Huh?! Japan</p>
+  </div>
+</footer>
+<script src="/assets/data.js"></script>
+<script src="/assets/app.js"></script>
+<script>
+(function () {
+  const root = document.getElementById("phrase-root"), jump = document.getElementById("jump");
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const cats = Array.from(new Set(HUH.phrases.map(p => p.c)));
+  cats.forEach((c, n) => {
+    const a = document.createElement("a"); a.className = "chip"; a.href = "#" + slug(c); a.textContent = c; jump.appendChild(a);
+    const h = document.createElement("h2"); h.className = "cat"; h.id = slug(c);
+    const b = document.createElement("span"); b.className = "badge"; b.setAttribute("aria-hidden", "true"); b.textContent = "P" + (n + 1);
+    const t = document.createElement("span"); t.textContent = c; h.append(b, t);
+    const grid = document.createElement("div"); grid.className = "phrase-grid";
+    HUH.phrases.filter(p => p.c === c).forEach(p => {
+      const card = document.createElement("article"); card.className = "sign"; card.id = p.id;
+      const top = document.createElement("div"); top.className = "sign-top";
+      const jp = document.createElement("span"); jp.className = "jp"; jp.lang = "ja"; HUH.jpNodes(jp, p.jp);
+      const ro = document.createElement("span"); ro.className = "ro"; ro.textContent = p.r;
+      top.append(jp, ro);
+      const body = document.createElement("div"); body.className = "sign-body";
+      const en = document.createElement("span"); en.className = "en"; en.textContent = p.en; body.appendChild(en);
+      if (p.note) { const no = document.createElement("p"); no.className = "note"; no.textContent = p.note; body.appendChild(no); }
+      const act = document.createElement("div"); act.className = "act";
+      const btn = document.createElement("button"); btn.type = "button"; btn.className = "btn btn-red btn-sm"; btn.dataset.show = p.id; btn.textContent = "Show to staff"; btn.setAttribute("aria-label", "Show to staff: " + p.en);
+      act.appendChild(btn); body.appendChild(act);
+      card.append(top, body); grid.appendChild(card);
+    });
+    root.append(h, grid);
+  });
+  if (location.hash) { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView(); }
+})();
+</script>
+</body>
+</html>
