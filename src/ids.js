@@ -1,0 +1,2 @@
+// Generated from public/assets/data.js (HUH.rude ids)
+export const IDS = new Set(["phone-train","chat-train","eat-train","priority-seats","escalator","slurping","chopsticks-upright","chopsticks-pass","eat-walking","itadakimasu","leftovers","pour-own","tipping","cash-tray","tattoos","wash-first","towel","shoes","trash","mask","nose","pointing","queue","geiko-photos","walking-phone","suitcase-rush","backpack","women-only","taxi-door","temple-quiet","purify","temple-photos","doggy-bag","pda","bowing","save-seat"]);

@@ -326,3 +326,63 @@
     deferred.userChoice.finally(function () { deferred = null; tip.classList.remove("show"); });
   });
 })();
+
+/* v3.6 "Huh?! / Knew it" votes */
+(function () {
+  var KEY = "huh-votes", VKEY = "huh-voter";
+  function get(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function voter() {
+    var id = get(VKEY, null);
+    if (!id) { id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + "-" + Math.random().toString(36).slice(2, 12)); set(VKEY, id); }
+    return id;
+  }
+  function result(box, c, mine) {
+    var total = (c.huh || 0) + (c.knew || 0);
+    var pct = total ? Math.round((c.huh || 0) / total * 100) : 0;
+    box.classList.add("voted");
+    box.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === mine)); });
+    var r = box.querySelector(".hv-result");
+    r.innerHTML = "";
+    var bar = document.createElement("div"); bar.className = "hv-bar"; bar.setAttribute("aria-hidden", "true");
+    var fill = document.createElement("span"); bar.appendChild(fill);
+    var txt = document.createElement("p"); txt.className = "hv-txt";
+    if (total < 3) txt.textContent = "Thanks! You're one of the first to answer this one.";
+    else txt.innerHTML = "<b>" + pct + "%</b> said Huh?! · " + total.toLocaleString("en-US") + " answers";
+    r.append(bar, txt); r.hidden = false;
+    requestAnimationFrame(function () { fill.style.width = (total ? pct : (mine === "huh" ? 100 : 0)) + "%"; });
+  }
+  HUH.vote = function (id) {
+    var box = document.createElement("div"); box.className = "hv";
+    box.innerHTML = '<p class="hv-q">Did you know this?</p><div class="hv-btns"><button type="button" class="hv-b huh" data-v="huh" aria-pressed="false">Huh?! No idea</button><button type="button" class="hv-b knew" data-v="knew" aria-pressed="false">Knew it</button></div><div class="hv-result" aria-live="polite" hidden></div>';
+    var mine = get(KEY, {})[id];
+    function send(v) {
+      var all = get(KEY, {}); all[id] = v; set(KEY, all);
+      box.classList.add("busy");
+      fetch("/api/vote", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: id, v: v, voter: voter() }) })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (c) { result(box, c, v); })
+        .catch(function () {
+          result(box, { huh: 0, knew: 0 }, v);
+          box.querySelector(".hv-txt").textContent = "Saved on your phone. We couldn't load everyone's answers right now.";
+        })
+        .then(function () { box.classList.remove("busy"); });
+    }
+    box.querySelectorAll(".hv-b").forEach(function (b) { b.addEventListener("click", function () { send(b.dataset.v); }); });
+    if (mine) {
+      fetch("/api/votes?ids=" + encodeURIComponent(id)).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (all) { result(box, all[id] || { huh: 0, knew: 0 }, mine); })
+        .catch(function () { result(box, { huh: 0, knew: 0 }, mine); box.querySelector(".hv-txt").textContent = "You answered: " + (mine === "huh" ? "Huh?!" : "Knew it"); });
+    }
+    return box;
+  };
+  /* Today's Huh?! on the home page */
+  var today = document.querySelector("[data-today]");
+  if (today) {
+    var btn = today.querySelector("[data-today-reveal]"), link = today.querySelector("[data-today-link]");
+    if (btn) btn.addEventListener("click", function () {
+      var id = (link.getAttribute("href") || "").split("#")[1];
+      if (id && !today.querySelector(".hv")) today.querySelector("[data-today-a]").after(HUH.vote(id));
+    });
+  }
+})();

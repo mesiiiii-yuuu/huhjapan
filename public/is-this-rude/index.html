@@ -101,7 +101,9 @@
         const done = () => { share.textContent = "Link copied"; setTimeout(() => { share.textContent = "Copy link to this answer"; }, 1600); };
         if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => { share.textContent = url; }); else share.textContent = url;
       });
-      ans.append(p, share);
+      ans.append(p);
+      if (window.HUH && HUH.vote) ans.append(HUH.vote(i.id));
+      ans.append(share);
       btn.addEventListener("click", () => { const o = btn.getAttribute("aria-expanded") === "true"; btn.setAttribute("aria-expanded", String(!o)); ans.hidden = o; });
       li.append(btn, ans); list.appendChild(li);
     });

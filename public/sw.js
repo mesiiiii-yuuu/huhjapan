@@ -1,5 +1,5 @@
 /* Huh?! Japan service worker: pages network-first, assets stale-while-revalidate */
-const V = "huh-v1";
+const V = "huh-v2";
 const CORE = ['/', '/izakaya/', '/trains/', '/konbini/', '/onsen/', '/trash/', '/getting-around/', '/paying/', '/new-rules-2026/', '/dont-be-that-tourist/', '/is-this-rude/', '/phrases/', '/quiz/', '/about/', '/food-cards/', '/signs/', '/jr-pass-calculator/', '/checklist/', '/offline.html'].concat(["/assets/style.css", "/assets/app.js", "/assets/data.js", "/assets/favicon.svg", "/assets/icon-192.png", "/manifest.webmanifest"]);
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(CORE.map(u => c.add(new Request(u, { cache: "reload" })).catch(() => null)))).then(() => self.skipWaiting()));
@@ -14,6 +14,7 @@ self.addEventListener("fetch", e => {
   const sameOrigin = url.origin === self.location.origin;
   const isFont = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!sameOrigin && !isFont) return;
+  if (sameOrigin && url.pathname.startsWith("/api/")) return;
   if (req.mode === "navigate") {
     e.respondWith(fetch(req).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(V).then(c => c.put(req, copy)); }
