@@ -103,13 +103,14 @@
     jpNodes($(".s-jp", show), p.jp); $(".s-r", show).textContent = p.r; $(".s-en", show).textContent = p.en;
     show.classList.add("open"); document.body.classList.add("lock"); $(".close", show).focus();
   }
+  HUH.openShow = function (p) { show.classList.toggle("long", !!p.long); openShow(p); };
   function closeShow() { show.classList.remove("open"); document.body.classList.remove("lock"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
   $(".close", show).addEventListener("click", closeShow);
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-show]");
     if (!b || !window.HUH) return;
     const p = HUH.phrases.find(x => x.id === b.dataset.show);
-    if (p) openShow(p);
+    if (p) { show.classList.remove("long"); openShow(p); }
   });
 
   document.addEventListener("keydown", e => {
@@ -302,5 +303,26 @@
       var step = item ? item.getBoundingClientRect().width + 12 : 300;
       list.scrollBy({ left: step * Number(b.getAttribute('data-spot')), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
+  });
+})();
+
+/* v3.5 offline: service worker + add-to-home-screen hint */
+(function () {
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+  }
+  var tip = document.querySelector("[data-install]");
+  if (!tip) return;
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (standalone) return;
+  var btn = tip.querySelector("[data-install-btn]"), ios = tip.querySelector("[data-install-ios]"), deferred = null;
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) { ios.hidden = false; tip.classList.add("show"); }
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); deferred = e; btn.hidden = false; tip.classList.add("show");
+  });
+  btn.addEventListener("click", function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.finally(function () { deferred = null; tip.classList.remove("show"); });
   });
 })();

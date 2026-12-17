@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japanese Sign Decoder: What Signs in Japan Mean | Huh?! Japan</title>
+<meta name="description" content="57 Japanese signs explained: station signs, restaurant signs, onsen, toilets, trash sorting and safety. Search in English and hear how to say each one.">
+<meta name="theme-color" content="#111214">
+<meta property="og:title" content="Japanese sign decoder">
+<meta property="og:description" content="What does that sign say? Station, food, onsen, toilet and trash signs explained.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Huh?! Japan, home"><span class="badge" aria-hidden="true">H?!</span>Huh?! Japan</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#lines">Guides</a>
+      <a href="/is-this-rude/">Is this rude?</a>
+      <a href="/phrases/">Phrases</a>
+      <a href="/quiz/">Quiz</a>
+      <a href="/about/">About</a>
+    </nav>
+    <button type="button" class="hbtn search-btn" data-open-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="t">Search</span><span class="kbd" aria-hidden="true">/</span></button>
+    <button type="button" class="hbtn menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <header class="page-head">
+    <div class="wrap">
+      <span class="pill"><i>T5</i>Sign decoder</span>
+      <h1>What does that sign say?</h1>
+      <p class="lede">57 signs you'll actually see in Japan, from ticket gates to toilet buttons. Search in English, or filter by place.</p>
+    </div>
+  </header>
+  <section class="section" style="padding-top: 8px">
+    <div class="wrap">
+      <div class="sign-tools">
+        <label class="field"><span class="sr-only">Search signs</span><input type="search" id="sign-q" placeholder="Type English or paste Japanese…" autocomplete="off"></label>
+        <div class="filters" role="group" aria-label="Category"><button type="button" class="chip" aria-pressed="true" data-cat="all">All</button><button type="button" class="chip" aria-pressed="false" data-cat="Station">Station</button><button type="button" class="chip" aria-pressed="false" data-cat="Food">Food</button><button type="button" class="chip" aria-pressed="false" data-cat="Shops">Shops</button><button type="button" class="chip" aria-pressed="false" data-cat="Onsen">Onsen</button><button type="button" class="chip" aria-pressed="false" data-cat="Toilets">Toilets</button><button type="button" class="chip" aria-pressed="false" data-cat="Street">Street</button><button type="button" class="chip" aria-pressed="false" data-cat="Trash">Trash</button><button type="button" class="chip" aria-pressed="false" data-cat="Safety">Safety</button></div>
+      </div>
+      <p class="sign-count" aria-live="polite" id="sign-count"></p>
+      <ul class="signs" id="signs"></ul>
+      <div class="empty" id="sign-empty" hidden><p>No sign matches that. Try a simpler word, like "exit" or "trash".</p><button type="button" class="btn btn-line btn-sm" id="sign-reset">Show all signs</button></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="/" style="margin: 0"><span class="badge" aria-hidden="true">H?!</span>Huh?! Japan</a>
+    <nav aria-label="Footer"><a href="/#lines">Guides</a><a href="/is-this-rude/">Is this rude?</a><a href="/phrases/">Phrases</a><a href="/quiz/">Quiz</a><a href="/about/">About</a><a href="https://www.instagram.com/huhjapan/">Instagram</a></nav>
+    <p>© 2026 Huh?! Japan</p>
+  </div>
+</footer>
+<script src="/assets/data.js"></script>
+<script src="/assets/app.js"></script>
+<script>
+(function(){
+const S=[["Station", "改札", "kaisatsu", "Ticket gates", ""], ["Station", "乗換", "norikae", "Transfer (to another line)", "Orange transfer gates connect two companies."], ["Station", "出口", "deguchi", "Exit", ""], ["Station", "入口", "iriguchi", "Entrance", ""], ["Station", "番線", "bansen", "Platform number", "3番線 = Platform 3."], ["Station", "各駅停車", "kakueki teisha", "Local train: stops at every station", ""], ["Station", "快速", "kaisoku", "Rapid: skips some stations", ""], ["Station", "急行", "kyūkō", "Express: skips more stations", ""], ["Station", "特急", "tokkyū", "Limited express: often needs an extra ticket", ""], ["Station", "指定席", "shitei-seki", "Reserved seats", ""], ["Station", "自由席", "jiyū-seki", "Non-reserved seats", ""], ["Station", "優先席", "yūsen-seki", "Priority seats", "For elderly, pregnant, injured people and small children."], ["Station", "女性専用車", "josei sen'yō-sha", "Women-only car", "Usually only at rush hour."], ["Station", "精算機", "seisanki", "Fare adjustment machine", "Use it if the gate stops you."], ["Station", "終電", "shūden", "Last train", ""], ["Station", "整理券", "seiriken", "Numbered bus ticket", "Take one when you board if you have no IC card."], ["Food", "営業中", "eigyō-chū", "Open now", ""], ["Food", "準備中", "junbi-chū", "Closed for now (preparing)", "Often between lunch and dinner."], ["Food", "定休日", "teikyūbi", "Regular closing day", ""], ["Food", "食券", "shokken", "Meal ticket machine", "Buy a ticket first, then hand it to staff."], ["Food", "現金のみ", "genkin nomi", "Cash only", ""], ["Food", "本日貸切", "honjitsu kashikiri", "Private party today (closed to the public)", ""], ["Food", "おすすめ", "osusume", "Recommended", ""], ["Food", "大盛り", "ōmori", "Large portion", ""], ["Food", "替え玉", "kaedama", "Extra noodles (ramen refill)", ""], ["Food", "禁煙", "kin'en", "No smoking", ""], ["Food", "喫煙所", "kitsuen-jo", "Smoking area", ""], ["Shops", "免税", "menzei", "Tax-free shop", "Since Nov 2026 you get the tax back when you leave Japan."], ["Shops", "税込", "zeikomi", "Tax included", ""], ["Shops", "税抜", "zeinuki", "Before tax", ""], ["Shops", "割引", "waribiki", "Discount", ""], ["Shops", "半額", "hangaku", "Half price", "Look for it on supermarket food in the evening."], ["Shops", "期間限定", "kikan gentei", "Limited time only", ""], ["Shops", "新発売", "shin-hatsubai", "New product", ""], ["Onsen", "男", "otoko", "Men", ""], ["Onsen", "女", "onna", "Women", ""], ["Onsen", "湯", "yu", "Hot water / bath", ""], ["Onsen", "貸切", "kashikiri", "Private (bookable) bath", ""], ["Toilets", "お手洗い", "o-tearai", "Toilet", ""], ["Toilets", "流す", "nagasu", "Flush", ""], ["Toilets", "大 / 小", "dai / shō", "Big / small flush", ""], ["Toilets", "止", "tome", "Stop (the bidet)", "Press this if the water won't stop."], ["Street", "止まれ", "tomare", "Stop", ""], ["Street", "立入禁止", "tachiiri kinshi", "No entry", ""], ["Street", "私道", "shidō", "Private road", ""], ["Street", "撮影禁止", "satsuei kinshi", "No photos", ""], ["Street", "土足厳禁", "dosoku genkin", "No shoes inside", "Take your shoes off here."], ["Street", "押", "osu", "Push", ""], ["Street", "引", "hiku", "Pull", ""], ["Street", "最後尾", "saikōbi", "End of the line", "Join the queue here."], ["Trash", "燃えるごみ", "moeru gomi", "Burnable trash", ""], ["Trash", "燃えないごみ", "moenai gomi", "Non-burnable trash", ""], ["Trash", "ペットボトル", "petto botoru", "Plastic bottles", ""], ["Trash", "缶・びん", "kan / bin", "Cans and glass bottles", ""], ["Safety", "非常口", "hijō-guchi", "Emergency exit", ""], ["Safety", "避難所", "hinan-jo", "Evacuation shelter", ""], ["Safety", "津波避難ビル", "tsunami hinan biru", "Tsunami evacuation building", "Go up here if there's a tsunami warning."]];
+const list=document.getElementById('signs'),q=document.getElementById('sign-q'),cnt=document.getElementById('sign-count'),empty=document.getElementById('sign-empty');
+let cat='all';
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(){
+  const t=q.value.trim().toLowerCase();
+  const rows=S.filter(([c,jp,r,en,tip])=>(cat==='all'||c===cat)&&(!t||(jp+' '+r+' '+en+' '+tip+' '+c).toLowerCase().includes(t)));
+  list.innerHTML=rows.map(([c,jp,r,en,tip])=>`<li class="sign-row"><span class="sign-plate" lang="ja">${esc(jp)}</span><div class="sign-txt"><b>${esc(en)}</b><span class="ro">${esc(r)}</span>${tip?`<span class="tip">${esc(tip)}</span>`:''}</div><button type="button" class="icon-act" data-speak="${esc(jp.replace(' / ','、'))}" aria-label="Hear ${esc(r)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button></li>`).join('');
+  cnt.textContent=rows.length+' sign'+(rows.length===1?'':'s');
+  empty.hidden=rows.length>0;
+}
+document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+q.addEventListener('input',render);
+document.getElementById('sign-reset').addEventListener('click',()=>{q.value='';cat='all';document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cat==='all'));render()});
+render();
+})();
+</script>
+</body>
+</html>

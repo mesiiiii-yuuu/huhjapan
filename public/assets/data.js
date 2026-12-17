@@ -95,6 +95,10 @@ HUH.searchIndex = function () {
   HUH.guides.forEach(g => out.push({ type: "Guide", title: g.title, url: g.url, text: g.desc + " " + g.keys }));
   out.push({ type: "Tool", title: "Is this rude in Japan? checker", url: "/is-this-rude/", text: "etiquette manners rude polite checker" });
   out.push({ type: "Tool", title: "Survival phrases: show to staff", url: "/phrases/", text: "japanese phrases words language speak show staff" });
+  out.push({ type: "Tool", title: "Allergy & diet card", url: "/food-cards/", text: "allergy allergies diet vegetarian vegan halal gluten free celiac no pork egg milk dairy wheat peanut nuts shrimp shellfish fish sesame soy card restaurant food" });
+  out.push({ type: "Tool", title: "Sign decoder", url: "/signs/", text: "sign signs kanji read meaning station exit entrance gate toilet button bidet flush trash label menu open closed cash only" });
+  out.push({ type: "Tool", title: "Is the JR Pass worth it? Calculator", url: "/jr-pass-calculator/", text: "jr pass japan rail pass calculator worth it shinkansen bullet train price cost ticket" });
+  out.push({ type: "Tool", title: "Japan trip checklist", url: "/checklist/", text: "checklist packing before trip prepare visa visit japan web esim insurance ic card cash" });
   HUH.rude.forEach(r => out.push({ type: "Is this rude?", title: r.q, url: "/is-this-rude/#" + r.id, text: r.c + " " + r.a }));
   HUH.phrases.forEach(p => out.push({ type: "Phrase", title: p.en + " — " + p.r, url: "/phrases/#" + p.id, text: p.c + " " + p.jp.replace(/\|/g, "") + " " + (p.note || "") }));
   return out;
