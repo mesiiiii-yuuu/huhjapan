@@ -616,3 +616,14 @@ details p { margin: 0 0 16px; }
 .aff p { margin: 4px 0 0; font-size: 15px; color: var(--text-2); }
 .aff .btn { justify-self: start; }
 @media (min-width: 640px) { .aff { grid-template-columns: minmax(0,1fr) auto; align-items: center; } .aff-tag { grid-column: 1 / -1; } }
+
+/* v3.8 Ko-fi matcha */
+.matcha { display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 12px 14px; margin: 40px 0 24px; padding: 18px; background: #EEF3E4; border: 1.5px solid #B9C9A0; border-radius: var(--r); }
+.matcha-cup { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #4E6B2E; color: #fff; }
+.matcha-cup svg { width: 24px; height: 24px; }
+.matcha b { font-size: 18px; letter-spacing: -0.01em; }
+.matcha p { margin: 4px 0 0; font-size: 15px; color: var(--text-2); }
+.matcha .btn { grid-column: 2; justify-self: start; }
+.btn-matcha { background: #4E6B2E; color: #fff; border-color: #4E6B2E; }
+.btn-matcha:hover { background: #3C5422; border-color: #3C5422; color: #fff; }
+@media (min-width: 640px) { .matcha { grid-template-columns: 44px minmax(0,1fr) auto; align-items: center; } .matcha .btn { grid-column: 3; } }
