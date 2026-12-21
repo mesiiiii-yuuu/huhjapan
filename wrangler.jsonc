@@ -3,6 +3,10 @@
   "name": "huhjapan",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "huhjapan.com", "custom_domain": true },
+    { "pattern": "www.huhjapan.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
