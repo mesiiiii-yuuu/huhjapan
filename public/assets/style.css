@@ -627,3 +627,16 @@ details p { margin: 0 0 16px; }
 .btn-matcha { background: #4E6B2E; color: #fff; border-color: #4E6B2E; }
 .btn-matcha:hover { background: #3C5422; border-color: #3C5422; color: #fff; }
 @media (min-width: 640px) { .matcha { grid-template-columns: 44px minmax(0,1fr) auto; align-items: center; } .matcha .btn { grid-column: 3; } }
+
+/* v3.9 home partner links */
+.prep { list-style: none; margin: 0; padding: 0; background: #fff; border: 1.5px solid var(--ink); border-radius: var(--r); overflow: hidden; display: grid; }
+.prep li + li { border-top: 1px solid var(--line); }
+.prep a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 20px; color: var(--ink); text-decoration: none; }
+.prep a:hover { background: var(--paper); }
+.prep a:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }
+.prep-k { font-size: 13px; font-weight: 700; color: var(--red-text); }
+.prep b { font-size: 20px; letter-spacing: -0.02em; line-height: 1.25; }
+.prep-d { font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.prep-go { margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 800; }
+@media (min-width: 760px) { .prep { grid-template-columns: repeat(3, minmax(0,1fr)); } .prep li + li { border-top: 0; border-left: 1px solid var(--line); } }
+.calc-out .aff { grid-template-columns: minmax(0,1fr); }
