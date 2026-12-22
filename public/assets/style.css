@@ -640,3 +640,7 @@ details p { margin: 0 0 16px; }
 .prep-go { margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 800; }
 @media (min-width: 760px) { .prep { grid-template-columns: repeat(3, minmax(0,1fr)); } .prep li + li { border-top: 0; border-left: 1px solid var(--line); } }
 .calc-out .aff { grid-template-columns: minmax(0,1fr); }
+
+/* v3.10 photos in home partner links */
+.prep img { display: block; width: calc(100% + 40px); max-width: none; height: auto; margin: -20px -20px 12px; aspect-ratio: 16 / 10; object-fit: cover; background: var(--paper-2); }
+.prep a:hover .prep-go { text-decoration: underline; text-underline-offset: 3px; }
