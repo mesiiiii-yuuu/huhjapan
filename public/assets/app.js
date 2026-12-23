@@ -386,3 +386,13 @@
     });
   }
 })();
+
+/* Copy a promo code */
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy-code]");
+  if (!b) return;
+  const l = b.querySelector("i");
+  try { await navigator.clipboard.writeText(b.dataset.copyCode); l.textContent = "Copied"; }
+  catch (err) { getSelection().selectAllChildren(b.querySelector("code")); l.textContent = "Selected"; }
+  setTimeout(() => { l.textContent = "Copy"; }, 2000);
+});

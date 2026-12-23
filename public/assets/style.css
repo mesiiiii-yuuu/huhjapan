@@ -226,7 +226,7 @@ h3 { font-size: 1.2rem; letter-spacing: -0.015em; line-height: 1.25; }
 .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 24px; color: var(--text-3); font-size: 15px; font-weight: 600; }
 
 /* Article with route TOC */
-.article-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 48px 0 96px; }
+.article-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 48px; padding-bottom: 96px; }
 @media (min-width: 1040px) { .article-grid { grid-template-columns: 250px minmax(0, var(--read)); justify-content: space-between; gap: 64px; } }
 .route { align-self: start; }
 @media (min-width: 1040px) { .route { position: sticky; top: 100px; } }
@@ -644,3 +644,37 @@ details p { margin: 0 0 16px; }
 /* v3.10 photos in home partner links */
 .prep img { display: block; width: calc(100% + 40px); max-width: none; height: auto; margin: -20px -20px 12px; aspect-ratio: 16 / 10; object-fit: cover; background: var(--paper-2); }
 .prep a:hover .prep-go { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Small phones: give notes and tables the full width */
+@media (max-width: 560px) {
+  .prose .note-sign { display: block; }
+  .prose .note-sign .k { display: inline-block; margin-bottom: 10px; }
+  .prose .table-box th, .prose .table-box td { padding-left: 12px; padding-right: 8px; }
+}
+
+/* Partner card with photo */
+.aff.aff-photo { padding: 0; gap: 0; overflow: hidden; grid-template-columns: minmax(0,1fr); }
+.aff-photo .aff-img { position: relative; overflow: hidden; background: #E9D9D6; }
+.aff-photo .aff-img img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: 0; border-radius: 0; transition: transform .4s ease; }
+.aff-photo .aff-tag { position: absolute; left: 14px; top: 14px; }
+.aff-photo .aff-body { padding: 18px 20px 20px; }
+.aff-photo .aff-body b { display: block; font-size: 21px; line-height: 1.25; text-wrap: balance; }
+.aff-photo .aff-body p { margin: 8px 0 16px; }
+.aff-photo .aff-body small { display: block; margin-top: 12px; font-size: 12px; color: var(--text-3); }
+.aff-photo .btn::after { content: ""; position: absolute; inset: 0; }
+.aff-photo .btn:active { transform: none; }
+@media (hover: hover) { .aff-photo:hover .aff-img img { transform: scale(1.03); } }
+@media (min-width: 640px) {
+  .aff.aff-photo { grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: stretch; }
+  .aff-photo .aff-img img { height: 100%; aspect-ratio: auto; min-height: 280px; position: absolute; inset: 0; }
+  .aff-photo .aff-img { min-height: 280px; }
+  .aff-photo .aff-body { align-self: center; padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .aff-photo .aff-img img { transition: none; } .aff-photo:hover .aff-img img { transform: none; } }
+
+/* Promo code */
+.coupon { position: relative; z-index: 1; display: grid; gap: 10px; margin: 0 0 16px; padding: 12px 14px; border: 2px dashed var(--ink); border-radius: var(--r-sm); background: #FFF6D6; font-size: 15px; line-height: 1.4; color: var(--ink); }
+.aff-photo .coupon b { display: inline; font-size: inherit; color: #B5151E; }
+.coupon button { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 12px; font: inherit; background: #fff; color: var(--ink); border: 1.5px solid var(--ink); border-radius: var(--r-sm); cursor: pointer; }
+.coupon code { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 800; letter-spacing: .04em; font-size: 15px; }
+.coupon i { font-style: normal; font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
