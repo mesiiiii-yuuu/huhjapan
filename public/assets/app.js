@@ -396,3 +396,30 @@ document.addEventListener("click", async e => {
   catch (err) { getSelection().selectAllChildren(b.querySelector("code")); l.textContent = "Selected"; }
   setTimeout(() => { l.textContent = "Copy"; }, 2000);
 });
+
+/* Tokyo area picker */
+(() => {
+  const f = document.querySelector("[data-area-picker]");
+  if (!f) return;
+  f.hidden = false;
+  const out = f.querySelector("[data-pick-out]"), order = ["ueno", "tokyo", "shinjuku", "asakusa", "shibuya"];
+  f.addEventListener("submit", e => e.preventDefault());
+  f.addEventListener("change", () => {
+    const on = [...f.querySelectorAll("input:checked")];
+    if (on.length < 3) return;
+    const s = {};
+    on.forEach(i => i.value.split(",").forEach(x => { const [k, v] = x.split(":"); s[k] = (s[k] || 0) + +v; }));
+    const best = order.slice().sort((a, b) => (s[b] || 0) - (s[a] || 0) || order.indexOf(a) - order.indexOf(b));
+    const c = document.getElementById(best[0]), alt = document.getElementById(best[1]);
+    const name = c.querySelector("h3").textContent, book = c.querySelector(".btn").cloneNode(true);
+    out.textContent = "";
+    const im = c.querySelector(".area-img img").cloneNode(); im.className = "pick-img"; im.alt = ""; im.loading = "eager"; out.append(im);
+    const p = (cls, txt) => { const e = document.createElement("p"); e.className = cls; e.textContent = txt; out.append(e); return e; };
+    p("", "Your area:"); p("pick-name", name);
+    p("", "Good if " + c.querySelector(".y").textContent.replace("Stay here if", "").trim() + " Also look at " + alt.querySelector("h3").textContent + ".");
+    const row = document.createElement("div"); row.className = "btn-row";
+    const more = document.createElement("a"); more.className = "btn btn-line btn-sm"; more.href = "#" + best[0]; more.textContent = "See the downsides first";
+    row.append(book, more); out.append(row);
+    const sm = document.createElement("small"); sm.textContent = "Partner link to Klook, nearest hotels first."; out.append(sm);
+  });
+})();

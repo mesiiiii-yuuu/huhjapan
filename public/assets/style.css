@@ -678,3 +678,38 @@ details p { margin: 0 0 16px; }
 .coupon button { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 12px; font: inherit; background: #fff; color: var(--ink); border: 1.5px solid var(--ink); border-radius: var(--r-sm); cursor: pointer; }
 .coupon code { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 800; letter-spacing: .04em; font-size: 15px; }
 .coupon i { font-style: normal; font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Tokyo area guide */
+.picker { margin: 28px 0 8px; padding: 22px; background: var(--ink); color: #fff; border-radius: var(--r); }
+.picker[hidden] { display: none; }
+.prose .picker-h { margin: 0 0 16px; color: #fff; font-size: 22px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.25; }
+.picker fieldset { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
+.picker legend { padding: 0; margin-bottom: 10px; font-weight: 700; font-size: 16px; }
+.pick-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick-opts label { position: relative; cursor: pointer; }
+.pick-opts input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.pick-opts span { display: flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 1.5px solid rgba(255,255,255,.45); border-radius: var(--r-sm); font-size: 15px; font-weight: 600; line-height: 1.3; }
+.pick-opts input:checked + span { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+.pick-opts input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+.pick-out { background: #fff; color: var(--ink); border-radius: var(--r-sm); padding: 16px 18px; }
+.prose .pick-out p { margin: 0; font-size: 16px; color: var(--ink); }
+.prose .pick-out .pick-name { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0 6px; }
+.pick-out .btn-row { margin-top: 14px; }
+.pick-out small, .area small { display: block; margin-top: 10px; font-size: 12px; color: var(--text-3); }
+.area { margin: 28px 0; background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; scroll-margin-top: 92px; }
+.area-img img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: 0; border-radius: 0; background: #E4E0D8; }
+.area-body { padding: 20px 22px 22px; }
+.prose .area-body h3 { margin: 2px 0 8px; font-size: 1.7rem; }
+.prose .area-body p { margin: 0 0 14px; }
+.prose .area-body .area-tag { margin: 0; font-size: 14px; font-weight: 700; color: var(--red); }
+.prose .area-fit { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+.prose .area-fit li { margin: 0; padding: 10px 14px; border-radius: var(--r-sm); font-size: 16px; line-height: 1.5; }
+.prose .area-fit .y { background: #E8F1E4; } .prose .area-fit .n { background: #F6E9E7; }
+.prose .area-body .area-tip { font-size: 16px; }
+.area-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 3px; }
+.area-pair img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; margin: 0; border-radius: 0; background: #E4E0D8; }
+.shot { margin: 24px 0; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r); background: #E4E0D8; margin: 0; }
+.shot figcaption { margin-top: 8px; font-size: 14px; color: var(--text-3); }
+.pick-out .pick-img { display: block; width: calc(100% + 36px); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: -16px -18px 14px; border-radius: var(--r-sm) var(--r-sm) 0 0; background: #E4E0D8; }
+@media (max-width: 560px) { .area .btn, .pick-out .btn { width: 100%; } }

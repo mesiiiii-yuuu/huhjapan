@@ -1,6 +1,6 @@
 /* Huh?! Japan service worker: pages network-first, assets stale-while-revalidate */
-const V = "huh-v5";
-const CORE = ['/', '/izakaya/', '/trains/', '/konbini/', '/onsen/', '/trash/', '/getting-around/', '/paying/', '/where-to-stay/', '/new-rules-2026/', '/dont-be-that-tourist/', '/is-this-rude/', '/phrases/', '/quiz/', '/about/', '/food-cards/', '/signs/', '/jr-pass-calculator/', '/checklist/', '/offline.html'].concat(["/assets/style.css", "/assets/app.js", "/assets/data.js", "/assets/favicon.svg", "/assets/icon-192.png", "/manifest.webmanifest"]);
+const V = "huh-v6";
+const CORE = ['/', '/izakaya/', '/trains/', '/konbini/', '/onsen/', '/trash/', '/getting-around/', '/paying/', '/where-to-stay/', '/where-to-stay-in-tokyo/', '/new-rules-2026/', '/dont-be-that-tourist/', '/is-this-rude/', '/phrases/', '/quiz/', '/about/', '/food-cards/', '/signs/', '/jr-pass-calculator/', '/checklist/', '/offline.html'].concat(["/assets/style.css", "/assets/app.js", "/assets/data.js", "/assets/favicon.svg", "/assets/icon-192.png", "/manifest.webmanifest"]);
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(CORE.map(u => c.add(new Request(u, { cache: "reload" })).catch(() => null)))).then(() => self.skipWaiting()));
 });
