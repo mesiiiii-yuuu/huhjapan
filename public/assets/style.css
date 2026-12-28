@@ -713,3 +713,9 @@ details p { margin: 0 0 16px; }
 .shot figcaption { margin-top: 8px; font-size: 14px; color: var(--text-3); }
 .pick-out .pick-img { display: block; width: calc(100% + 36px); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: -16px -18px 14px; border-radius: var(--r-sm) var(--r-sm) 0 0; background: #E4E0D8; }
 @media (max-width: 560px) { .area .btn, .pick-out .btn { width: 100%; } }
+
+/* JR Pass calculator guide */
+.calc-guide { max-width: 760px; }
+.try-route { font: inherit; font-size: 15px; font-weight: 700; color: var(--red); background: none; border: 0; padding: 10px 0; min-height: 44px; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.try-route:hover { color: var(--ink); }
+#verdict, .calc-guide h2 { scroll-margin-top: 88px; }
